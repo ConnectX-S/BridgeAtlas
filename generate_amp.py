@@ -126,7 +126,7 @@ def page_head(title: str, *, amp: bool = False) -> str:
 <head>
     <meta charset="utf-8">
     <title>{escape(title)}</title>
-    <link rel="canonical" href="{SITE_URL}amp/">
+    <link rel="canonical" href="{SITE_URL}">
     <meta name="viewport" content="width=device-width,minimum-scale=1,initial-scale=1">
     <script async src="https://cdn.ampproject.org/v0.js"></script>
     <style amp-boilerplate>
@@ -397,7 +397,7 @@ def generate_landing_page(updated_at: str, categories: dict) -> None:
     <p>{bridge_count} bridges across {len(categories)} categories.</p>
     <p>Last generated: {escape(updated_at)}</p>
     <ul>
-        <li><a href="amp/">AMP directory</a> - lightweight static page</li>
+        <li><a href="https://samyar--sharafi-github-io.cdn.ampproject.org/c/s/samyar-sharafi.github.io/AMP-Cache-tor-bridges/amp/">AMP directory</a> - lightweight static page</li>
         <li><a href="classic/">Classic directory</a> - minimal static page</li>
         <li><a href="interactive/">Interactive directory</a> - search, collapse and copy</li>
         <li><a href="api/bridges.json">JSON API</a> - all bridge data</li>
