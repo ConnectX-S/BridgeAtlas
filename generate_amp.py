@@ -268,7 +268,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #222;
 </p>
 <p><a href="../">All versions</a> ·
    <a href="../classic/">Classic</a> ·
-   <a href="../amp/">AMP</a> ·
+   <a href="https://samyar--sharafi-github-io.cdn.ampproject.org/c/s/samyar-sharafi.github.io/AMP-Cache-tor-bridges/amp/">AMP</a> ·
    <a href="../api/bridges.json">JSON API</a></p>
 
 <script id="bridge-data" type="application/json">__BRIDGE_DATA__</script>
