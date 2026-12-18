@@ -411,7 +411,7 @@ def generate_landing_page(updated_at: str, categories: dict) -> None:
     <p>{bridge_count} bridges across {len(categories)} categories.</p>
     <p>Last generated: {escape(updated_at)}</p>
     <ul>
-        <li><a href="{AMP_CACHE_URL}">AMP directory</a> - lightweight static page</li>
+        <li><a href="https://ConnectX--S-github-io.cdn.ampproject.org/c/s/ConnectX-S.github.io/BridgeAtlas/amp/">AMP directory</a> - lightweight static page</li>
         <li><a href="classic/">Classic directory</a> - minimal static page</li>
         <li><a href="interactive/">Interactive directory</a> - search, collapse and copy</li>
         <li><a href="api/bridges.json">JSON API</a> - all bridge data</li>
