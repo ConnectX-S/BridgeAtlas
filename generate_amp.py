@@ -8,7 +8,11 @@ from pathlib import Path
 
 BRIDGE_DIR = Path("bridges")
 OUTPUT_DIR = Path("public")
-SITE_URL = "https://samyar-sharafi.github.io/AMP-Cache-tor-bridges/"
+SITE_URL = "https://ConnectX-S.github.io/BridgeAtlas/"
+AMP_CACHE_URL = (
+    "https://ConnectX--S-github-io.cdn.ampproject.org/c/s/"
+    "ConnectX-S.github.io/BridgeAtlas/amp/"
+)
 API_DIR = OUTPUT_DIR / "api"
 
 
@@ -20,7 +24,9 @@ def category_name(path: Path) -> str:
     """Convert a filename into a stable API/category key."""
     name = path.stem.lower().strip()
     name = re.sub(r"[^a-z0-9]+", "-", name)
-    return name.strip("-") or "bridges"
+    key = name.strip("-") or "bridges"
+    # bridges.json is reserved for the complete API payload.
+    return "bridges-category" if key == "bridges" else key
 
 
 def read_bridges() -> tuple[dict, list[str]]:
@@ -76,6 +82,12 @@ def write_json_files(categories: dict, updated_at: str) -> None:
         encoding="utf-8",
     )
 
+    # Remove category payloads that were generated previously but no longer
+    # have a corresponding source file. Keep the aggregate bridges.json.
+    for old_file in API_DIR.glob("*.json"):
+        if old_file.name != "bridges.json" and old_file.stem not in categories:
+            old_file.unlink()
+
     for key, category in categories.items():
         category_payload = {
             "name": category["name"],
@@ -119,14 +131,14 @@ def render_sections(categories: dict, *, collapsible: bool) -> str:
     return "\n".join(sections) or "<p>No bridge entries are currently available.</p>"
 
 
-def page_head(title: str, *, amp: bool = False) -> str:
+def page_head(title: str, canonical_url: str, *, amp: bool = False) -> str:
     if amp:
         return f"""<!doctype html>
 <html ⚡ lang="en">
 <head>
     <meta charset="utf-8">
     <title>{escape(title)}</title>
-    <link rel="canonical" href="{SITE_URL}">
+    <link rel="canonical" href="{escape(canonical_url, quote=True)}">
     <meta name="viewport" content="width=device-width,minimum-scale=1,initial-scale=1">
     <script async src="https://cdn.ampproject.org/v0.js"></script>
     <style amp-boilerplate>
@@ -158,7 +170,7 @@ def page_head(title: str, *, amp: bool = False) -> str:
 <head>
     <meta charset="utf-8">
     <title>{escape(title)}</title>
-    <link rel="canonical" href="{SITE_URL}">
+    <link rel="canonical" href="{escape(canonical_url, quote=True)}">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <style>
         body {{ font-family: monospace; max-width: 1000px; margin: auto;
@@ -184,7 +196,7 @@ def generate_static_pages(categories: dict, updated_at: str) -> None:
     )
 
     # Keep the original lightweight directory at /classic/.
-    classic_html = f"""{page_head("Tor Bridge Directory")}
+    classic_html = f"""{page_head("Tor Bridge Directory", SITE_URL + "classic/")}
 <body>
     <h1>Tor Bridge Directory</h1>
     <p>Last generated: {timestamp}</p>
@@ -196,7 +208,7 @@ def generate_static_pages(categories: dict, updated_at: str) -> None:
     (classic_dir / "index.html").write_text(classic_html, encoding="utf-8")
 
     # AMP version: static and intentionally contains no interactive JavaScript.
-    amp_html = f"""{page_head("Tor Bridge Directory - AMP", amp=True)}
+    amp_html = f"""{page_head("Tor Bridge Directory - AMP", SITE_URL + "classic/", amp=True)}
 <body>
     <h1>Tor Bridge Directory</h1>
     <p>Last generated: {timestamp}</p>
@@ -226,6 +238,7 @@ def generate_interactive_page(categories: dict, updated_at: str) -> None:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://samyar-sharafi.github.io/BridgeAtlas/interactive/">
 <title>Tor Bridge Directory - Interactive</title>
 <style>
 :root { color-scheme: dark; font-family: system-ui, sans-serif; }
@@ -268,7 +281,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #222;
 </p>
 <p><a href="../">All versions</a> ·
    <a href="../classic/">Classic</a> ·
-   <a href="https://samyar--sharafi-github-io.cdn.ampproject.org/c/s/samyar-sharafi.github.io/AMP-Cache-tor-bridges/amp/">AMP</a> ·
+   <a href="{AMP_CACHE_URL}">AMP</a> ·
    <a href="../api/bridges.json">JSON API</a></p>
 
 <script id="bridge-data" type="application/json">__BRIDGE_DATA__</script>
@@ -383,6 +396,7 @@ def generate_landing_page(updated_at: str, categories: dict) -> None:
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="canonical" href="{SITE_URL}">
     <title>Tor Bridge Directory</title>
     <style>
         body {{ max-width: 760px; margin: 60px auto; padding: 20px;
@@ -397,7 +411,7 @@ def generate_landing_page(updated_at: str, categories: dict) -> None:
     <p>{bridge_count} bridges across {len(categories)} categories.</p>
     <p>Last generated: {escape(updated_at)}</p>
     <ul>
-        <li><a href="https://samyar--sharafi-github-io.cdn.ampproject.org/c/s/samyar-sharafi.github.io/AMP-Cache-tor-bridges/amp/">AMP directory</a> - lightweight static page</li>
+        <li><a href="{AMP_CACHE_URL}">AMP directory</a> - lightweight static page</li>
         <li><a href="classic/">Classic directory</a> - minimal static page</li>
         <li><a href="interactive/">Interactive directory</a> - search, collapse and copy</li>
         <li><a href="api/bridges.json">JSON API</a> - all bridge data</li>
@@ -412,6 +426,11 @@ def generate_deployment() -> None:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     updated_at = utc_timestamp()
     categories, warnings = read_bridges()
+
+    if not categories:
+        raise RuntimeError(
+            "No bridge entries were loaded; refusing to generate an empty deployment."
+        )
 
     for warning in warnings:
         print(f"WARNING: {warning}")
@@ -428,7 +447,7 @@ def generate_deployment() -> None:
         OUTPUT_DIR / "classic" / "index.html",
         OUTPUT_DIR / "interactive" / "index.html",
         API_DIR / "bridges.json",
-        *sorted(API_DIR.glob("*.json")),
+        *sorted(path for path in API_DIR.glob("*.json") if path.name != "bridges.json"),
     ]
 
     print(f"Generated deployment in: {OUTPUT_DIR}")
