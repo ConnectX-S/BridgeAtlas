@@ -1,6 +1,6 @@
 {
   "name": "obfs4_72h",
-  "updated_at": "2026-12-19T15:03:34Z",
+  "updated_at": "2026-12-19T15:36:14Z",
   "count": 2,
   "bridges": [
     "obfs4 188.166.188.252:8080 E03D59268C1A8F02D9D51283016CD12219EB4497 cert=11PJBnIYivR/Mw5uRzEFIg1jB973pC+NCpMCI2EkqCi6Lce2d8Rw3npk3xKucReMLICmFA iat-mode=0",
