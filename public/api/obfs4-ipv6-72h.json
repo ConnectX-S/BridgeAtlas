@@ -1,9 +1,9 @@
 {
   "name": "obfs4_ipv6_72h",
-  "updated_at": "2026-12-20T22:54:08Z",
+  "updated_at": "2026-12-20T23:29:13Z",
   "count": 2,
   "bridges": [
-    "obfs4 [2003:d0:af21:c600:be24:11ff:fe1b:dfd2]:512 B2C717B2D1CF4E6F3D05E998C936EAEC4E7DC706 cert=xQ1KEMVmT8XZQHF3X2qZpfJic2di8SAiblx1fwLh1l9kw/RNI+wnxILgAy7zcQ2Mbl95UA iat-mode=0",
+    "obfs4 [2a01:e0a:992:f8d0:daa:17d2:5c04:d763]:20001 A3E031BF296292AA22E9AFBD9AA9399C2DE1C988 cert=He+23mSuCOf3C+d0YAUEwr6X68Hxi+wfa4dXUNizP0tjWRYV1zf+y5jpu6KwxR0+UvTifg iat-mode=0",
     "obfs4 [2a12:3e80:400:23e::]:3992 DE50E8CB8FF7B85A28A6F5711F20124F15F28DFE cert=Sh1/dwspd5br9vjhLU209L3yClQHVQBY4OTzMosvyplSAFPmv2FWFg7l9nM3jvP9GpHTKQ iat-mode=0"
   ]
 }
