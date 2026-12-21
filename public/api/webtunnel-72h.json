@@ -1,6 +1,6 @@
 {
   "name": "webtunnel_72h",
-  "updated_at": "2026-12-21T21:05:18Z",
+  "updated_at": "2026-12-21T21:44:38Z",
   "count": 2,
   "bridges": [
     "webtunnel [2001:db8:7ed3:a85b:fd0f:d2a8:ebbe:a588]:443 A82B7060501179D6131AF6BCCD5DF4EA5F0A0D59 url=https://kochenjessler.de/RhV075MQmlMKQXZ8Bei5AOeQ ver=0.0.3",
