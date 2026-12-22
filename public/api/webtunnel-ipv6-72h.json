@@ -1,6 +1,6 @@
 {
   "name": "webtunnel_ipv6_72h",
-  "updated_at": "2026-12-22T19:23:31Z",
+  "updated_at": "2026-12-22T20:12:06Z",
   "count": 2,
   "bridges": [
     "webtunnel [2001:db8:4b07:feeb:5140:7bc5:498:7ef0]:443 1DCAC79A588BBA559925BCFE8C0984F576D42983 url=https://stop.rechts.jetzt/0T836FGJx31XeLrdIFMDsqb7 ver=0.0.3",
