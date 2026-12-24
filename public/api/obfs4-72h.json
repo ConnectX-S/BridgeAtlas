@@ -1,9 +1,9 @@
 {
   "name": "obfs4_72h",
-  "updated_at": "2026-12-24T05:32:04Z",
+  "updated_at": "2026-12-24T06:23:02Z",
   "count": 2,
   "bridges": [
-    "obfs4 212.83.43.7:41214 97A347E8412511456E2E8BA5630416A42BA564E7 cert=i02bpWTnKhTbkMQiQ5HKOnd5Alk2noIoFlgCCbVOZa1K3oQ3qunqqV2TxIjysgwP9uZYNA iat-mode=0",
+    "obfs4 73.150.26.90:4040 F30BC0BF1C7FAE8E03E2C6C8A4A253567AA3F101 cert=ah2ALRB5FgksHnlAeqLsc8Pa33jLtk//xLi5oVNNMPCePmMujp6RXUlNMR7zpjAsSKirEw iat-mode=0",
     "obfs4 77.134.88.221:9002 D94D587FBC119E185472570CECF14DD2E09C7242 cert=G9KOp1R0z61SmWuMrTiz4mChokK/sG1odlXuBoQ7nwGStMksryYIx/mdCUMEi5s6eTkGNw iat-mode=0"
   ]
 }
