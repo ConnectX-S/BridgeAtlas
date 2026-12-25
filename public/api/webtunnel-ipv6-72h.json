@@ -1,6 +1,6 @@
 {
   "name": "webtunnel_ipv6_72h",
-  "updated_at": "2026-12-25T20:49:50Z",
+  "updated_at": "2026-12-25T21:24:38Z",
   "count": 2,
   "bridges": [
     "webtunnel [2001:db8:259c:faa6:24a9:cce0:c60f:4642]:443 23958FC105E58061AFD2DECC61D363F28AB36490 url=https://pod02.oneclickhost.eu/lzcHh4sbo8bOTwkc4IwkSxNS ver=0.0.7",
