@@ -1,6 +1,6 @@
 {
   "name": "webtunnel_ipv6_72h",
-  "updated_at": "2026-12-27T10:15:50Z",
+  "updated_at": "2026-12-27T10:50:10Z",
   "count": 2,
   "bridges": [
     "webtunnel [2001:db8:2444:7905:816d:62a4:9184:e1b2]:443 5158AFC892367D7E33A80759289BBB03C4B05AFE url=https://magicgreenforest.de/itwouldbeawfuliftheearthexploded_itssobeautiful ver=0.0.5",
