@@ -1,9 +1,9 @@
 {
   "name": "webtunnel_ipv6_72h",
-  "updated_at": "2026-12-28T21:35:36Z",
+  "updated_at": "2026-12-28T22:18:34Z",
   "count": 2,
   "bridges": [
     "webtunnel [2001:db8:4e0:fc0e:c381:ed8c:7ddf:3433]:443 7F8A03A9D34FAF642D9480CA506C5701989C8EAC url=https://bridge.hxflife.xyz/07a6bf67ce2030e0582dcbce9b2f5c9c ver=0.0.6",
-    "webtunnel [2001:db8:f7f2:9bee:2dca:72fa:3491:4fd4]:443 63BC6E53914453BF8C4355082EC907E72E68B7C4 url=https://ipfs.anoni.net/6xa3ciut1k8dnmnrkc7mu0tk ver=0.0.5"
+    "webtunnel [2001:db8:820:c572:6713:8182:bd67:50d4]:443 DBAF29870B59CDDF571CC1B8669F56BEFA013CE7 url=https://r56rqf.randomcdn.lol/SncCcpQf6Ro9gvzeYh6YVHyX ver=0.0.7"
   ]
 }
