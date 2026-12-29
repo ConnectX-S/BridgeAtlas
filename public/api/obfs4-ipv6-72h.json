@@ -1,6 +1,6 @@
 {
   "name": "obfs4_ipv6_72h",
-  "updated_at": "2026-12-29T16:06:18Z",
+  "updated_at": "2026-12-29T16:54:57Z",
   "count": 2,
   "bridges": [
     "obfs4 [2001:f72:2920:1100:2e0:4cff:fe38:2f93]:9002 37076FC3D920E209DE98E9C6F8E3C1B0E13C6D5C cert=aBhg4isirEw1Vp8EwdZEXbA0uNs2GE/VK5FcfInARTZJCbEwQ+N0k4va9eAw8wcfTFnofw iat-mode=0",
