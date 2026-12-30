@@ -1,6 +1,6 @@
 {
   "name": "webtunnel_ipv6_72h",
-  "updated_at": "2026-12-30T10:15:55Z",
+  "updated_at": "2026-12-30T11:01:43Z",
   "count": 2,
   "bridges": [
     "webtunnel [2001:db8:90fe:ab66:632e:6253:a16d:c15b]:443 48E7FE5AD683DC5C768A5E755D0B0B79DC8EBCC2 url=https://girafe.tel/418itlP1y6FTIGNe5iMyS41A ver=0.0.5",
