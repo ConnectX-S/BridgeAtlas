@@ -1,9 +1,9 @@
 {
   "name": "webtunnel_72h",
-  "updated_at": "2026-12-31T16:08:27Z",
+  "updated_at": "2026-12-31T16:56:20Z",
   "count": 2,
   "bridges": [
-    "webtunnel [2001:db8:13d9:65c5:fc37:9bb2:c196:7b2c]:443 5B3DB05ADBCB006FE30C3CFC744F2D4381197052 url=https://static.sw-servers.net/ps6KSEIWRVYTAKLixx5R6sR3 ver=0.0.7",
+    "webtunnel [2001:db8:431d:b541:fd22:4c10:613f:e2aa]:443 7301371042C1D22B15F3024CC5D2DA068840EC37 url=https://mab.libertasforge.org/Ry5QuQDo5NYmKBmVVMFgyFTM ver=0.0.7",
     "webtunnel [2001:db8:c6a2:a5d6:dc85:eebc:2be0:a25f]:443 DF343521735ABE129910A998817B3A93AA2390FE url=https://test.coellen.xyz/TZtZxBaPBX5YXLqUiTVCYn6ftXc5vaa9 ver=0.0.5"
   ]
 }
