@@ -1,6 +1,6 @@
 {
   "name": "webtunnel_ipv6_72h",
-  "updated_at": "2027-01-01T09:44:23Z",
+  "updated_at": "2027-01-01T10:36:21Z",
   "count": 2,
   "bridges": [
     "webtunnel [2001:db8:78c0:7736:3c2c:420f:5b90:24a1]:443 6376573513627076B864E0D46F8F56250B72CE00 url=https://cats.kittyandcorgi.org/Q1xxtYW0JKZgNDbRfwQTpG4M ver=0.0.6",
